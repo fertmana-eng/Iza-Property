@@ -25,9 +25,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .adbox{max-width:860px;margin:0 auto}
 .ad{position:relative;aspect-ratio:1199/1312;background:url(ad.jpg) 0 0/100% 100% no-repeat}
-.strip{position:absolute;left:0;top:calc(692/1312*100%);width:100%;height:calc(350/1312*100%);z-index:5}
+.strip{position:absolute;left:0;top:calc(692/1312*100%);width:100%;height:calc(540/1312*100%);z-index:5}
+.plateband{position:absolute;left:0;right:0;bottom:0;height:calc(190/540*100%);background:url(plateband.jpg) 0 0/100% 100% no-repeat}
 .strip.fixed{position:fixed;top:0;box-shadow:0 8px 18px #000b;background:#1c1a18}
-.band{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
+.band{position:absolute;left:0;right:0;top:0;height:calc(350/540*100%);display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
 .band::-webkit-scrollbar{display:none}
 #stripMark{position:absolute;top:calc(692/1312*100%);left:0;width:1px;height:1px}
 .seg{flex:none;height:100%;padding:0;border:0;margin:0;background:0 0/100% 100% no-repeat;cursor:zoom-in;position:relative;scroll-snap-align:start}
@@ -41,7 +42,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tile i{position:absolute;top:3.4cqh;left:3.4cqh;width:10cqh;height:10cqh;border-radius:50%;background:#000a;color:#f1e2c4;display:grid;place-items:center;box-shadow:0 0 0 .3cqh #f1e2c477}
 .tile i svg{width:55%;height:55%}
 .lb .tile i{display:none}
-.arr{position:absolute;top:calc(144/350*100%);transform:translateY(-50%);z-index:3;width:max(30px,calc(min(100vw,860px)*.036));height:max(30px,calc(min(100vw,860px)*.036));border-radius:50%;border:1px solid #f1e2c4aa;background:#000b;color:#f1e2c4;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .25s}
+.arr{position:absolute;top:calc(144/540*100%);transform:translateY(-50%);z-index:3;width:max(30px,calc(min(100vw,860px)*.036));height:max(30px,calc(min(100vw,860px)*.036));border-radius:50%;border:1px solid #f1e2c4aa;background:#000b;color:#f1e2c4;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .25s}
 .arr svg{width:60%;height:60%}
 .arr[hidden]{display:grid;opacity:0;pointer-events:none}
 .arr.l{left:max(4px,calc(min(100vw,860px)*.006))}.arr.r{right:max(4px,calc(min(100vw,860px)*.006))}
@@ -54,6 +55,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="ad" aria-label="מודעה: להשכרה ללא תיווך, נכס מסחרי במיקום מעולה בעיר התחתית בחיפה, כ-65 מ״ר, 2 מפלסים, שירותים, מיזוג אוויר ותשתיות מלאות.">
     <i id="stripMark" aria-hidden="true"></i>
     <div class="strip" id="strip">
+    <div class="plateband" aria-hidden="true"></div>
     <div class="band" id="band" aria-label="תמונות הנכס, נגלל הצידה"></div>
     <button class="arr r" id="arrR" aria-label="תמונות קודמות" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="arr l hint" id="arrL" aria-label="תמונות נוספות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -198,7 +200,7 @@ const mark=$('stripMark'),strip=$('strip'),adEl=document.querySelector('.ad');
 function stickUI(){
   const on=mark.getBoundingClientRect().top<=0;
   strip.classList.toggle('fixed',on);
-  if(on){const r=adEl.getBoundingClientRect();strip.style.left=r.left+'px';strip.style.width=r.width+'px';strip.style.height=(r.width*350/1199)+'px'}
+  if(on){const r=adEl.getBoundingClientRect();strip.style.left=r.left+'px';strip.style.width=r.width+'px';strip.style.height=(r.width*540/1199)+'px'}
   else strip.style.left=strip.style.width=strip.style.height='';
 }
 addEventListener('scroll',stickUI,{passive:true});addEventListener('resize',stickUI);stickUI();
