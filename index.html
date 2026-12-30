@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .strip{position:absolute;left:0;top:calc(790/1312*100%);width:100%;height:calc(460/1312*100%);z-index:5}
 .plateband{position:absolute;left:0;right:0;bottom:0;height:calc(208/460*100%);background:url(plateband.jpg) 0 0/100% 100% no-repeat}
 .strip.fixed{position:fixed;top:0;box-shadow:0 8px 18px #000b;background:#1c1a18}
-.band{position:absolute;left:0;right:0;top:0;height:calc(252/460*100%);display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
+.band{position:absolute;left:calc(34/1199*100%);width:calc(1134/1199*100%);top:0;height:calc(252/460*100%);display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
 .band::-webkit-scrollbar{display:none}
 #stripMark{position:absolute;top:calc(790/1312*100%);left:0;width:1px;height:1px}
 .seg{flex:none;height:100%;padding:0;border:0;margin:0;background:0 0/100% 100% no-repeat;cursor:zoom-in;position:relative;scroll-snap-align:start}
@@ -154,16 +154,16 @@ footer{padding:22px 0 30px;color:var(--mute);font-size:14px;text-align:center}
 <script>
 {
 const $=i=>document.getElementById(i);
-const W=1199;
+const W=1134;
 // right to left, as they read in the ad; the first four are the ad's own cards, cut exactly
 const SEG=285,TW=273,TH=238;
 // right to left as in the ad: the first four sit exactly on the ad's own cards
 // the ad's four card places (right to left), then more cards to the left
 const slots=[
-  {bg:'seg1.jpg',sw:314,x:5,w:273},
+  {bg:'seg1.jpg',sw:283,x:5,w:273},
   {bg:'seg2.jpg',sw:283,x:5,w:272},
   {bg:'seg3.jpg',sw:282,x:5,w:271},
-  {bg:'seg4.jpg',sw:320,x:38,w:276}
+  {bg:'seg4.jpg',sw:286,x:4,w:276}
 ];
 // order: inside, gallery, outside
 const items=[
@@ -199,7 +199,7 @@ lb.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0
 // arrows show where more cards are
 const aL=$('arrL'),aR=$('arrR');
 function arrows(){const max=band.scrollWidth-band.clientWidth,x=Math.abs(band.scrollLeft);aR.hidden=x<4;aL.hidden=x>max-4}
-const step=()=>band.clientWidth*290/1199;
+const step=()=>band.clientWidth*285/1134;
 aL.addEventListener('click',()=>{aL.classList.remove('hint');band.scrollBy({left:-step()})});
 aR.addEventListener('click',()=>band.scrollBy({left:step()}));
 band.addEventListener('scroll',()=>{aL.classList.remove('hint');arrows()},{passive:true});
