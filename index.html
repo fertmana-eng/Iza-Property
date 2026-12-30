@@ -195,15 +195,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let sx=null;
 lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d>0?cur+1:cur-1);sx=null});
-// the photo strip stays on top once it reaches the top edge
-const mark=$('stripMark'),strip=$('strip'),adEl=document.querySelector('.ad');
-function stickUI(){
-  const on=mark.getBoundingClientRect().top<=0;
-  strip.classList.toggle('fixed',on);
-  if(on){const r=adEl.getBoundingClientRect();strip.style.left=r.left+'px';strip.style.width=r.width+'px';strip.style.height=(r.width*460/1199)+'px'}
-  else strip.style.left=strip.style.width=strip.style.height='';
-}
-addEventListener('scroll',stickUI,{passive:true});addEventListener('resize',stickUI);stickUI();
+
 // arrows show where more cards are
 const aL=$('arrL'),aR=$('arrR');
 function arrows(){const max=band.scrollWidth-band.clientWidth,x=Math.abs(band.scrollLeft);aR.hidden=x<4;aL.hidden=x>max-4}
