@@ -25,24 +25,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .adbox{max-width:860px;margin:0 auto}
 .ad{position:relative;aspect-ratio:1199/1312;background:url(ad.jpg) 0 0/100% 100% no-repeat}
-.strip{position:absolute;left:0;top:calc(692/1312*100%);width:100%;height:calc(540/1312*100%);z-index:5}
-.plateband{position:absolute;left:0;right:0;bottom:0;height:calc(190/540*100%);background:url(plateband.jpg) 0 0/100% 100% no-repeat}
+.strip{position:absolute;left:0;top:calc(790/1312*100%);width:100%;height:calc(460/1312*100%);z-index:5}
+.plateband{position:absolute;left:0;right:0;bottom:0;height:calc(208/460*100%);background:url(plateband.jpg) 0 0/100% 100% no-repeat}
 .strip.fixed{position:fixed;top:0;box-shadow:0 8px 18px #000b;background:#1c1a18}
-.band{position:absolute;left:0;right:0;top:0;height:calc(350/540*100%);display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
+.band{position:absolute;left:0;right:0;top:0;height:calc(252/460*100%);display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-behavior:smooth}
 .band::-webkit-scrollbar{display:none}
-#stripMark{position:absolute;top:calc(692/1312*100%);left:0;width:1px;height:1px}
+#stripMark{position:absolute;top:calc(790/1312*100%);left:0;width:1px;height:1px}
 .seg{flex:none;height:100%;padding:0;border:0;margin:0;background:0 0/100% 100% no-repeat;cursor:zoom-in;position:relative;scroll-snap-align:start}
-.seg .tile{position:absolute;top:calc(5/350*100%);height:calc(329/350*100%)}
+.seg .tile{position:absolute;top:calc(7/252*100%);height:calc(238/252*100%)}
 /* one card design for every photo, sized by the card's height like the ad's cards */
 .tile{container-type:size}
-.tile .in{width:100%;height:100%;display:flex;flex-direction:column;background:#f1e2c4;border-radius:3.2cqh;padding:1.1cqh;box-shadow:inset 0 0 0 .3cqh #fff6e2,0 1cqh 3cqh #000a}
-.tile img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:2.4cqh 2.4cqh 0 0}
-.tile b{display:flex;align-items:center;justify-content:center;height:15.2cqh;border-radius:0 0 2.4cqh 2.4cqh;background:linear-gradient(#fff0cf,#f7dcaa);box-shadow:inset 0 .3cqh 0 #c9b38f;color:#15100b;font:900 8.6cqh/1 Heebo,Arial,sans-serif;white-space:nowrap;letter-spacing:-.05cqh;padding:0 2cqh}
+.tile .in{width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:#f6e7c8;border:1.3cqh solid #2a211b;border-radius:5cqh;overflow:hidden;box-shadow:0 .8cqh 2cqh #0006}
+.tile img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:3.5cqh 3.5cqh 0 0}
+.tile b{display:flex;align-items:center;justify-content:center;height:16.5cqh;background:linear-gradient(#fbeccd,#f1dcb2);border-top:.8cqh solid #2a211b;color:#15100b;font:900 8.8cqh/1 Heebo,Arial,sans-serif;white-space:nowrap;letter-spacing:-.05cqh;padding:0 2cqh}
 .tile .in{position:relative}
 .tile i{position:absolute;top:3.4cqh;left:3.4cqh;width:10cqh;height:10cqh;border-radius:50%;background:#000a;color:#f1e2c4;display:grid;place-items:center;box-shadow:0 0 0 .3cqh #f1e2c477}
 .tile i svg{width:55%;height:55%}
 .lb .tile i{display:none}
-.arr{position:absolute;top:calc(144/540*100%);transform:translateY(-50%);z-index:3;width:max(30px,calc(min(100vw,860px)*.036));height:max(30px,calc(min(100vw,860px)*.036));border-radius:50%;border:1px solid #f1e2c4aa;background:#000b;color:#f1e2c4;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .25s}
+.arr{position:absolute;top:calc(105/460*100%);transform:translateY(-50%);z-index:3;width:max(30px,calc(min(100vw,860px)*.036));height:max(30px,calc(min(100vw,860px)*.036));border-radius:50%;border:1px solid #f1e2c4aa;background:#000b;color:#f1e2c4;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .25s}
 .arr svg{width:60%;height:60%}
 .arr[hidden]{display:grid;opacity:0;pointer-events:none}
 .arr.l{left:max(4px,calc(min(100vw,860px)*.006))}.arr.r{right:max(4px,calc(min(100vw,860px)*.006))}
@@ -156,14 +156,14 @@ footer{padding:22px 0 30px;color:var(--mute);font-size:14px;text-align:center}
 const $=i=>document.getElementById(i);
 const W=1199;
 // right to left, as they read in the ad; the first four are the ad's own cards, cut exactly
-const SEG=290,TW=278,TH=329;
+const SEG=285,TW=273,TH=238;
 // right to left as in the ad: the first four sit exactly on the ad's own cards
 // the ad's four card places (right to left), then more cards to the left
 const slots=[
-  {bg:'seg1.jpg',sw:285,x:6,w:263},
-  {bg:'seg2.jpg',sw:289,x:6,w:278},
-  {bg:'seg3.jpg',sw:280,x:6,w:268},
-  {bg:'seg4.jpg',sw:345,x:13,w:327}
+  {bg:'seg1.jpg',sw:314,x:5,w:273},
+  {bg:'seg2.jpg',sw:283,x:5,w:272},
+  {bg:'seg3.jpg',sw:282,x:5,w:271},
+  {bg:'seg4.jpg',sw:320,x:38,w:276}
 ];
 // order: inside, gallery, outside
 const items=[
@@ -200,7 +200,7 @@ const mark=$('stripMark'),strip=$('strip'),adEl=document.querySelector('.ad');
 function stickUI(){
   const on=mark.getBoundingClientRect().top<=0;
   strip.classList.toggle('fixed',on);
-  if(on){const r=adEl.getBoundingClientRect();strip.style.left=r.left+'px';strip.style.width=r.width+'px';strip.style.height=(r.width*540/1199)+'px'}
+  if(on){const r=adEl.getBoundingClientRect();strip.style.left=r.left+'px';strip.style.width=r.width+'px';strip.style.height=(r.width*460/1199)+'px'}
   else strip.style.left=strip.style.width=strip.style.height='';
 }
 addEventListener('scroll',stickUI,{passive:true});addEventListener('resize',stickUI);stickUI();
